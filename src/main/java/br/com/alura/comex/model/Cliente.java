@@ -1,18 +1,56 @@
 package br.com.alura.comex.model;
 
+import org.hibernate.validator.constraints.Length;
+
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.OneToOne;
+import jakarta.persistence.Table;
+import jakarta.validation.constraints.Email;
+
+@Entity
+@Table(name = "cliente")
 public class Cliente {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Length(min = 11, max = 11)
     private String cpf;
+
+    @Length(max = 256)
     private String nome;
+
+    @Email
+    @Length(max = 256)
     private String email;
+
+    @Length(max = 30)
     private String telefone;
+
+    @Length(max = 256)
     private String logradouro;
+
+    @Length(max = 256)
     private String bairro;
+
+    @Length(max = 256)
     private String cidade;
+
+    @Length(max = 2)
     private String estado;
+
+    @Length(max = 8)
     private String cep;
+
+    @OneToOne(cascade = { CascadeType.PERSIST })
+    @JoinColumn(name = "usuario_id", referencedColumnName = "id")
+    private Usuario usuario;
 
     public Long getId() {
         return id;
@@ -108,5 +146,13 @@ public class Cliente {
                 ", estado='" + estado + '\'' +
                 ", cep='" + cep + '\'' +
                 '}';
+    }
+
+    public Usuario getUsuario() {
+        return usuario;
+    }
+
+    public void setUsuario(Usuario usuario) {
+        this.usuario = usuario;
     }
 }
