@@ -5,12 +5,14 @@ import org.hibernate.validator.constraints.Length;
 import br.com.alura.comex.model.Cliente;
 import br.com.alura.comex.model.Usuario;
 import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
 
 public record ClienteRequest(
     @Length(min = 11, max = 11)
     String cpf,
 
     @Length(max = 256)
+    @NotBlank
     String nome,
 
     @Email
@@ -59,12 +61,5 @@ public record ClienteRequest(
     
     return c;
   }
-
-  // public Usuario toUsuario() {
-  //   var u = new Usuario();
-  //   u.setLogin(this.email);
-  //   u.setSenha(this.senha);
-  //   return u;
-  // }
 
 }

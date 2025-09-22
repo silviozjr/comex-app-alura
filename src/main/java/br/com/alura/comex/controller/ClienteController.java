@@ -30,10 +30,10 @@ public class ClienteController {
     service.cadastrar(request.toCliente());
   }
   
-  //Temporário - listagem de cliente com dados do usuário relacionado apenas para desenvolvimento/testes
-  @GetMapping
-  public List<Cliente> listarClientes() {
-      return service.listarTodos();
-  }
+  // //Temporário - listagem de cliente com dados do usuário relacionado apenas para desenvolvimento/testes
+  // @GetMapping
+  // public List<Cliente> listarClientes() {
+  //     return service.listarTodos();
+  // }
   
 }
