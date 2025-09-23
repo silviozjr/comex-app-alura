@@ -1,6 +1,5 @@
 package br.com.alura.comex.dto;
 
-import java.math.BigDecimal;
 import java.util.List;
 
 import br.com.alura.comex.model.Categoria;
